@@ -42,13 +42,13 @@ const Auth: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-2xl shadow-xl">
+    <div className="flex items-center justify-center min-h-screen bg-blue-950">
+      <div className="w-full max-w-md p-8 space-y-8 bg-blue-900 rounded-2xl shadow-xl border border-blue-700">
         <div>
-          <h2 className="text-3xl font-bold text-center text-gray-800">
+          <h2 className="text-3xl font-bold text-center text-gray-100">
             {isLogin ? 'Anmelden' : 'Registrieren'}
           </h2>
-          <p className="mt-2 text-center text-gray-600">
+          <p className="mt-2 text-center text-gray-400">
             {isLogin ? 'Noch kein Konto?' : 'Bereits ein Konto?'}{' '}
             <button
               onClick={() => {
@@ -56,7 +56,7 @@ const Auth: React.FC = () => {
                   setError(null);
                   setMessage(null);
               }}
-              className="font-medium text-brand-primary hover:underline"
+              className="font-medium text-blue-400 hover:underline"
             >
               {isLogin ? 'Registrieren' : 'Anmelden'}
             </button>
@@ -64,7 +64,7 @@ const Auth: React.FC = () => {
         </div>
 
         <form className="mt-8 space-y-6" onSubmit={handleAuth}>
-          <div className="space-y-4 rounded-md shadow-sm">
+          <div className="space-y-4 rounded-md">
             <div>
               <label htmlFor="email-address" className="sr-only">E-Mail Adresse</label>
               <input
@@ -73,7 +73,7 @@ const Auth: React.FC = () => {
                 type="email"
                 autoComplete="email"
                 required
-                className="relative block w-full px-3 py-3 text-gray-900 placeholder-gray-500 border border-gray-300 rounded-lg appearance-none focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
+                className="relative block w-full px-3 py-3 bg-blue-800 text-gray-100 placeholder-gray-400 border border-blue-700 rounded-lg appearance-none focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
                 placeholder="E-Mail Adresse"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -87,7 +87,7 @@ const Auth: React.FC = () => {
                 type="password"
                 autoComplete="current-password"
                 required
-                className="relative block w-full px-3 py-3 text-gray-900 placeholder-gray-500 border border-gray-300 rounded-lg appearance-none focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
+                className="relative block w-full px-3 py-3 bg-blue-800 text-gray-100 placeholder-gray-400 border border-blue-700 rounded-lg appearance-none focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
                 placeholder="Passwort"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -95,8 +95,8 @@ const Auth: React.FC = () => {
             </div>
           </div>
 
-          {error && <p className="text-sm text-center text-red-600">{error}</p>}
-          {message && <p className="text-sm text-center text-green-600">{message}</p>}
+          {error && <p className="text-sm text-center text-red-400">{error}</p>}
+          {message && <p className="text-sm text-center text-green-400">{message}</p>}
 
           <div>
             <Button type="submit" className="w-full" disabled={loading}>
